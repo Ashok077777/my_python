@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+</head>
+
+<body style="font-family: Arial; background-color: #f2f2f2;">
+
+    <div style="
+        width: 350px;
+        margin: 50px auto;
+        padding: 25px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #ccc;
+    ">
+
+        <h2 style="text-align: center;">Registration</h2>
+
+        <form method="POST" >
+
+            {%csrf_token%}
+
+            {% if error_message %}
+            
+            <div>
+                <p>{{error_message}}</p>
+            </div>
+
+            {% endif %}
+
+        
+
+            <label>Name</label>
+            <input type="text" name="name"
+                placeholder="Enter your name" required
+                style="width: 93%; padding: 10px; margin: 8px 0 15px;">
+
+           
+
+             <label>Phone</label>
+            <input type="number" name="phone"
+                placeholder="Enter your email" required
+                style="width: 93%; padding: 10px; margin: 8px 0 15px;">
+
+            <label>Email</label>
+            <input type="email" name="email"
+                placeholder="Enter your email" required
+                style="width: 93%; padding: 10px; margin: 8px 0 15px;">
+
+            <label>Password</label>
+            <input type="password" name="password"
+                placeholder="Enter password" required
+                style="width: 93%; padding: 10px; margin: 8px 0 15px;">
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password"
+                placeholder="Confirm password" required
+                style="width: 93%; padding: 10px; margin: 8px 0 15px;">
+
+            <button type="submit" style="
+                width: 100%;
+                padding: 12px;
+                background-color: #007bff;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            ">
+                Register
+            </button>
+
+        </form>
+
+        <p style="text-align: center;">
+            Already have an account?
+            <a href="{% url 'login'%}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

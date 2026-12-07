@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+
+    <style>
+        .container {
+            display: flex;
+            gap: 40px;
+            padding: 40px;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 300px;
+            height: 350px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            max-width: 500px;
+        }
+
+        .price {
+            color: green;
+            font-size: 24px;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="product-image">
+            <img src="{{ product.image }}"
+                 alt="{{ product.title }}">
+        </div>
+
+        <div class="product-info">
+
+            {% if error%}
+
+             <h1>error</h1>
+            
+            {%else%}
+
+            <h1>{{ product.title }}</h1>
+
+            <h2 class="price">
+                ₹ {{ product.price }}
+            </h2>
+
+            <p>{{ product.description }}</p>
+
+            <p>
+                <b>Category:</b> {{ product.category }}
+            </p>
+
+            <p>
+                <b>Rating:</b> {{ product.rating.rate }}
+            </p>
+
+          
+
+   
+<form method="POST"
+      action="{% url 'add_to_cart' product.id %}">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Add to Cart
+    </button>
+
+</form>
+
+
+
+            <br><br>
+
+            <a href="{% url 'home'%}">Back to Home</a>
+
+            {%endif%}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

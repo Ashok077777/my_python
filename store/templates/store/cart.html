@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .product {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .product img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .total {
+            text-align: right;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Shopping Cart</h1>
+
+{% if products %}
+
+    {% for product in products %}
+
+    <div class="product">
+
+        <img src="{{ product.image }}">
+
+        <div>
+
+            <h3>{{ product.title }}</h3>
+
+            <p>Price: ₹{{ product.price }}</p>
+
+            <a href="{% url 'home' %}">back to home</a>
+
+            <p>Quantity:</p>
+
+            <form method="POST"
+                  action="{% url 'price_adj' product.id 'decrease' %}"
+                  style="display:inline;">
+
+                {% csrf_token %}
+
+                <button type="submit">-</button>
+
+            </form>
+
+            <b>{{ product.quantity }}</b>
+
+            <form method="POST"
+                  action="{% url 'price_adj' product.id 'increase' %}"
+                  style="display:inline;">
+
+                {% csrf_token %}
+
+                <button type="submit">+</button>
+
+            </form>
+
+            <h4>
+                Total: ₹{{ product.total_price }}
+            </h4>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <div class="total">
+
+        <h2>
+            Grand Total: ₹{{ grand_total }}
+        </h2>
+
+       <form method="POST"
+      action="{% url 'checkout' %}">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Place Order
+    </button>
+
+</form>
+
+    </div>
+
+{% else %}
+
+    <h2>Your Cart is Empty!</h2>
+
+    <a href="{% url 'home' %}">
+        Continue Shopping
+    </a>
+
+{% endif %}
+
+</body>
+</html>

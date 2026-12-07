@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My E-commerce</title>
+
+<style>
+    .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-size: 15px;
+    height: 40px;
+    overflow: hidden;
+}
+
+.card h4 {
+    color: green;
+}
+
+.card button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>   
+
+
+</head>
+
+<body>
+
+
+<nav style="
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #222;
+    color: white;
+">
+
+    <h2>MyShop</h2>
+
+    <p>WELL COME : {{user.username}} </p>
+
+    <div>
+        <a href="/" style="color:white; margin:15px;">Home</a>
+        <a href="#products" style="color:white; margin:15px;">Products</a>
+       <a href="{% url 'cart' %}" style="color:white; margin:15px;" >
+    My Cart
+       </a>
+       <a href="{% url 'login'%}"><button>logout</button></a>
+    </div>
+
+    <input type="text" placeholder="Search products..."
+    style="padding:10px; border-radius:5px; border:none;">
+
+</nav>
+
+
+    <h1 style="text-align:center;">My Products</h1>
+
+  <div class="products">
+
+    {% for product in products %}
+
+    <div class="card">
+
+        <img src="{{ product.image }}"
+             alt="{{ product.title }}">
+
+        <h3>{{ product.title }}</h3>
+
+        <h4>₹ {{ product.price }}</h4>
+
+        <a href="{% url 'product_details' product.id %}">
+
+               <button>View Detail</button>
+
+        </a>
+
+     
+
+    </div>
+
+    {% empty %}
+
+    <p>No products available.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
