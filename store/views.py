@@ -286,7 +286,7 @@ def user_register(request):
             
            
                 
-            
+                
 
         else:
             error_message="worng confirm password"
