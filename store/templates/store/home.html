@@ -4,117 +4,217 @@
 <head>
     <title>My E-commerce</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-    .products {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    padding: 20px;
-}
-
-.card {
-    border: 1px solid #ddd;
-    padding: 20px;
-    text-align: center;
-    border-radius: 10px;
-    transition: 0.3s;
-    background: white;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-.card img {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-}
-
-.card h3 {
-    font-size: 15px;
-    height: 40px;
-    overflow: hidden;
-}
-
-.card h4 {
-    color: green;
-}
-
-.card button {
-    background: #222;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-@media (max-width: 768px) {
-    .products {
-        grid-template-columns: repeat(2, 1fr);
+    * {
+        box-sizing: border-box;
     }
-}
 
-@media (max-width: 480px) {
-    .products {
-        grid-template-columns: 1fr;
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
     }
-}
 
-</style>   
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: #222;
+        color: white;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
 
+    nav h2 {
+        margin: 0;
+    }
 
+    nav a {
+        color: white;
+        margin: 10px;
+        text-decoration: none;
+    }
+
+    nav a:hover {
+        color: orange;
+    }
+
+    nav input {
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    .page-title {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .card {
+        border: 1px solid #ddd;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        transition: 0.3s;
+        background: white;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+    }
+
+    .card h3 {
+        font-size: 15px;
+        height: 40px;
+        overflow: hidden;
+    }
+
+    .card h4 {
+        color: green;
+    }
+
+    .card button {
+        background: #222;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .card button:hover {
+        background: #444;
+    }
+
+    .details-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #222;
+        text-decoration: none;
+    }
+
+    .error {
+        text-align: center;
+        color: red;
+        margin: 20px;
+    }
+
+    @media (max-width: 992px) {
+        .products {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .products {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav {
+            padding: 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .products {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
 </head>
 
 <body>
 
-
-<nav style="
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background-color: #222;
-    color: white;
-">
+<nav>
 
     <h2>MyShop</h2>
 
-    <p>WELL COME : {{user.username}} </p>
+    <p>
+        WELCOME : {{ user.username }}
+    </p>
 
     <div>
-        <a href="/" style="color:white; margin:15px;">Home</a>
-        <a href="#products" style="color:white; margin:15px;">Products</a>
-       <a href="{% url 'cart' %}" style="color:white; margin:15px;" >
-    My Cart
-       </a>
-       <a href="{% url 'login'%}"><button>logout</button></a>
-       <a href="{% url 'login'%}">login</a>
+        <a href="/">Home</a>
+
+        <a href="#products">Products</a>
+
+        <a href="{% url 'cart' %}">My Cart</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'login' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
     </div>
 
-    <input type="text" placeholder="Search products..."
-    style="padding:10px; border-radius:5px; border:none;">
+    <input type="text" placeholder="Search products...">
 
 </nav>
 
 
-    <h1 style="text-align:center;">My Products</h1>
+<h1 class="page-title" id="products">
+    My Products
+</h1>
 
-  <div class="products">
 
-    {% if error %}
-    <p>{{ error }}</p>
+{% if error %}
+    <p class="error">{{ error }}</p>
 {% endif %}
 
-{% if products %}
+
+<div class="products">
+
     {% for product in products %}
-        <h3>{{ product.title }}</h3>
-        <p>₹{{ product.price }}</p>
-        <img src="{{ product.image }}" width="100">
+
+        <div class="card">
+
+            <img src="{{ product.image }}"
+                 alt="{{ product.title }}">
+
+            <h3>{{ product.title }}</h3>
+
+            <h4>₹{{ product.price }}</h4>
+
+            <a href="{% url 'product_details' product.id %}">
+                <button type="button">View Details</button>
+            </a>
+
+            <br>
+
+            <a href="{% url 'add_to_cart' product.id %}">
+                <button type="button">Add to Cart</button>
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        {% if not error %}
+            <p>No products available.</p>
+        {% endif %}
+
     {% endfor %}
-{% endif %}
+
 </div>
 
 </body>

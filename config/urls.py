@@ -72,6 +72,11 @@ urlpatterns = [
         'register/',
         views.user_register,
         name='register'
+    ),
+    path(
+        'register/user_login/',
+        views.user_login,
+        name='login'
     )
 ]
 

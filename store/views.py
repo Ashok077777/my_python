@@ -255,16 +255,28 @@ def user_register(request):
                 
                 return render(request,  'store/register.html',{"error_message":"username aldery created"})
             
+            
+            try:
+                
+            
                        
         
             
         
-            user=User.objects.create_user(username,email,password,)
-            user.save()
-            login(request ,user)
+                user=User.objects.create_user(username,email,password,)
+                user.save()
+                login(request ,user)
+                
+                return redirect('user_login/')
             
-            return redirect('user_login')
-        
+            except:
+                
+                error_message="somthing wrong try again"
+                return render( request,  'store/register.html',{"error_message":error_message})
+                
+                
+                
+            
                 
                 
                 
