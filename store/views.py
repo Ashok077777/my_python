@@ -16,18 +16,21 @@ def home(request):
     try:
         response = requests.get(
             'https://fakestoreapi.com/products',
-            timeout=10,
-            headers={
-                'User-Agent': 'Mozilla/5.0'
-            }
+            timeout=15
         )
+
+        print("API STATUS:", response.status_code)
+        print("API RESPONSE:", response.text[:500])
 
         response.raise_for_status()
         products = response.json()
 
     except requests.RequestException as e:
-        print("API Error:", e)
-        error = "Products are temporarily unavailable. Please try again later."
+        print("API ERROR:", e)
+        if e.response is not None:
+            print("ERROR BODY:", e.response.text[:500])
+
+        error = "Products are temporarily unavailable."
 
     return render(request, 'store/home.html', {
         'products': products,
