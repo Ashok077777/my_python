@@ -297,6 +297,5 @@ def user_register(request):
     return render (request , 'store/register.html')
 
 def user_logout(request):
-    pass
-
-
+    logout(request)
+    return redirect('login')
