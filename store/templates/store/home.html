@@ -75,10 +75,12 @@
     }
 
     .card img {
-        width: 150px;
-        height: 150px;
-        object-fit: contain;
-    }
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
 
     .card h3 {
         font-size: 15px;
@@ -188,8 +190,8 @@
 
         <div class="card">
 
-            <img src="{{ product.image }}"
-                 alt="{{ product.title }}">
+           <img src="{{ product.thumbnail }}"
+     alt="{{ product.title }}">
 
             <h3>{{ product.title }}</h3>
 

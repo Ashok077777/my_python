@@ -15,34 +15,30 @@ def home(request):
 
     try:
         response = requests.get(
-            'https://fakestoreapi.com/products',
+            "https://dummyjson.com/products?limit=500",
             timeout=15
         )
 
-        print("API STATUS:", response.status_code)
-        print("API RESPONSE:", response.text[:500])
-
         response.raise_for_status()
-        products = response.json()
+
+        data = response.json()
+        products = data.get("products", [])
 
     except requests.RequestException as e:
-        print("API ERROR:", e)
-        if e.response is not None:
-            print("ERROR BODY:", e.response.text[:500])
-
+        print("API Error:", e)
         error = "Products are temporarily unavailable."
 
-    return render(request, 'store/home.html', {
-        'products': products,
-        'error': error
+    return render(request, "store/home.html", {
+        "products": products,
+        "error": error
     })
 
 
 def product_details(request, product_id):
     try:
         response = requests.get(
-            f'https://fakestoreapi.com/products/{product_id}',
-            timeout=10
+            f"https://dummyjson.com/products/{product_id}",
+            timeout=15
         )
         response.raise_for_status()
 
@@ -85,8 +81,8 @@ def cart(request):
 
         try:
             response = requests.get(
-                f'https://fakestoreapi.com/products/{product_id}',
-                timeout=10
+                 f"https://dummyjson.com/products/{product_id}",
+                            timeout=15
             )
             response.raise_for_status()
 
@@ -159,8 +155,8 @@ def place_order(request):
 
         try:
             response = requests.get(
-                f'https://fakestoreapi.com/products/{product_id}',
-                timeout=10
+                f"https://dummyjson.com/products/{product_id}",
+                           timeout=15
             )
             response.raise_for_status()
 
