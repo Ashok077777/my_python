@@ -104,33 +104,17 @@
 
   <div class="products">
 
+    {% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if products %}
     {% for product in products %}
-
-    <div class="card">
-
-        <img src="{{ product.image }}"
-             alt="{{ product.title }}">
-
         <h3>{{ product.title }}</h3>
-
-        <h4>₹ {{ product.price }}</h4>
-
-        <a href="{% url 'product_details' product.id %}">
-
-               <button>View Detail</button>
-
-        </a>
-
-     
-
-    </div>
-
-    {% empty %}
-
-    <p>No products available.</p>
-
+        <p>₹{{ product.price }}</p>
+        <img src="{{ product.image }}" width="100">
     {% endfor %}
-
+{% endif %}
 </div>
 
 </body>

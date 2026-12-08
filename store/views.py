@@ -6,17 +6,32 @@ from .models import Order, OrderItem
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate,login,logout
 
-def home(request):
-    response = requests.get(
-        'https://fakestoreapi.com/products',
-        timeout=10
-    )
-    response.raise_for_status()
+import requests
+from django.shortcuts import render
 
-    products = response.json()
+def home(request):
+    products = []
+    error = None
+
+    try:
+        response = requests.get(
+            'https://fakestoreapi.com/products',
+            timeout=10,
+            headers={
+                'User-Agent': 'Mozilla/5.0'
+            }
+        )
+
+        response.raise_for_status()
+        products = response.json()
+
+    except requests.RequestException as e:
+        print("API Error:", e)
+        error = "Products are temporarily unavailable. Please try again later."
 
     return render(request, 'store/home.html', {
-        'products': products
+        'products': products,
+        'error': error
     })
 
 
